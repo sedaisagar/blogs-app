@@ -1,0 +1,12 @@
+h1{
+    color:red;
+}
+.fwb{
+    font-weight: 600;
+}
+.lsp{
+    letter-spacing: 2px;
+}
+#my-unique-element{
+    color: blue !important;
+}
