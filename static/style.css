@@ -1,4 +1,4 @@
-h1{
+/* h1{
     color:red;
 }
 .fwb{
@@ -9,4 +9,9 @@ h1{
 }
 #my-unique-element{
     color: blue !important;
+} */
+
+
+.carousel-item  {
+    height: 50vh !important;
 }
