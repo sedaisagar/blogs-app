@@ -20,7 +20,12 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls), # Admin URLs
-    path('', include('blogs.urls')), # Include URLs from the blogs app
+    path('', include(
+        [
+            path('', include('blogs.urls')), # Include URLs from the blogs app
+            path('', include('miscellaneous.urls')), # Include URLs from the miscellaneous app
+        ]
+    )), # Include URLs from the blogs app
 ]
 
 # URL -> MIDDLEWARE ->  View -> Template -> Middleware -> Response
