@@ -1,4 +1,5 @@
 from django.db import models
+from tinymce import models as tinymce_models
 
 # Create your models here.
 
@@ -12,7 +13,7 @@ class Author(models.Model):
 class Blog(models.Model):
     title = models.CharField(max_length=100)
     short_description = models.CharField(max_length=250)
-    content = models.TextField()
+    content =  tinymce_models.HTMLField()
 
     image = models.ImageField(null=True, blank=True)
     priority = models.IntegerField(default=0)

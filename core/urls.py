@@ -26,6 +26,8 @@ urlpatterns = [
             path('', include('miscellaneous.urls')), # Include URLs from the miscellaneous app
         ]
     )), # Include URLs from the blogs app
+    
+    path('tinymce/', include('tinymce.urls')),
 ]
 
 # URL -> MIDDLEWARE ->  View -> Template -> Middleware -> Response

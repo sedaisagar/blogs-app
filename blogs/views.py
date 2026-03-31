@@ -1,6 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
+from blogs.forms import CommentForm
 from blogs.models import Blog
+
+from django.contrib import messages
 
 # Create your views here.
 def home(request):
@@ -9,4 +12,16 @@ def home(request):
 
 def blog_detail(request, blog_id): # PK -> Primary Key
     blog = Blog.objects.get(pk=blog_id) # Single Blog Object Query
-    return render(request, 'blog-detail.html', {'blog': blog})
+    
+    if request.method == "POST":
+        form = CommentForm(data = request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Your comment has been added successfully.")
+        else:
+            messages.error(request, f"Issue on adding comment. Please try again.")
+        
+        return redirect("blog-detail-page", blog_id)
+    
+    else:
+        return render(request, 'blog-detail.html', {'blog': blog})
